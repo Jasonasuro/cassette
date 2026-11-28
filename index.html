@@ -225,24 +225,24 @@ body{background:var(--night);color:#eee;font-family:var(--f-ui);overflow:hidden;
   <div class="track" id="track">
 
     <!-- 左页：说明书 -->
-    <section class="page manual" aria-label="使用说明">
+    <section class="page manual" data-ta="manualAria">
       <div class="booklet" id="booklet"></div>
     </section>
 
     <!-- 中页：卡带机 -->
-    <section class="page player" aria-label="卡带机">
+    <section class="page player" data-ta="deckAria">
       <div class="deck" id="deck">
         <div class="grille" aria-hidden="true"></div>
         <div class="vol">
-          <div class="wheel" id="wheel" role="slider" tabindex="0" aria-label="音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></div>
+          <div class="wheel" id="wheel" role="slider" tabindex="0" data-ta="volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></div>
           <div class="vol-label">VOLUME ▲</div>
           <div class="vol-meter"><i id="volbar" style="height:80%"></i></div>
         </div>
-        <div class="bay" id="bay" aria-label="卡带仓">
+        <div class="bay" id="bay" data-ta="bay">
           <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
           <div class="well">
             <svg id="interior" viewBox="0 0 440 280" aria-hidden="true"></svg>
-            <svg id="cass" viewBox="0 0 440 280" role="img" aria-label="卡带"></svg>
+            <svg id="cass" viewBox="0 0 440 280" role="img" data-ta="cassette"></svg>
           </div>
           <div class="door" id="door"></div>
           <div class="auto-rev"><svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 4h14a6 6 0 0 1 0 12h-4M24 16H10a6 6 0 0 1 0-12h4"/></svg>AUTO-REVERSE</div>
@@ -250,20 +250,20 @@ body{background:var(--night);color:#eee;font-family:var(--f-ui);overflow:hidden;
         </div>
         <div class="panel">
           <div class="panel-top">
-            <div class="vu" id="vu" aria-label="电平表"></div>
+            <div class="vu" id="vu" data-ta="vu"></div>
             <div class="spacer"></div>
-            <button class="reset" id="reset" aria-label="计数器归零"></button>
-            <div class="counter" aria-label="磁带计数器"><div class="digit"><span>0</span></div><div class="digit"><span>0</span></div><div class="digit"><span>0</span></div></div>
+            <button class="reset" id="reset" data-ta="reset"></button>
+            <div class="counter" data-ta="counter"><div class="digit"><span>0</span></div><div class="digit"><span>0</span></div><div class="digit"><span>0</span></div></div>
           </div>
           <div class="keys">
             <div class="key-labels" aria-hidden="true"><span>REC<i class="rec-led" id="recLed"></i></span><span>PLAY</span><span>REW</span><span>FF</span><span>RANDOM</span><span>STOP</span></div>
             <div class="key-row">
-              <button class="key rec" data-k="rec" aria-label="REC 磁带底噪开关"></button>
-              <button class="key" data-k="play" aria-label="PLAY 播放"></button>
-              <button class="key" data-k="rew" aria-label="REW 上一首，按住倒带"></button>
-              <button class="key" data-k="ff" aria-label="FF 下一首，按住快进"></button>
-              <button class="key" data-k="rand" aria-label="RANDOM 随机或顺序播放"></button>
-              <button class="key" data-k="stop" aria-label="STOP 停止，停着再按开仓"></button>
+              <button class="key rec" data-k="rec" data-ta="kRec"></button>
+              <button class="key" data-k="play" data-ta="kPlay"></button>
+              <button class="key" data-k="rew" data-ta="kRew"></button>
+              <button class="key" data-k="ff" data-ta="kFf"></button>
+              <button class="key" data-k="rand" data-ta="kRand"></button>
+              <button class="key" data-k="stop" data-ta="kStop"></button>
             </div>
             <div class="key-floor"></div>
           </div>
@@ -272,9 +272,9 @@ body{background:var(--night);color:#eee;font-family:var(--f-ui);overflow:hidden;
     </section>
 
     <!-- 右页：卡带柜 -->
-    <section class="page shelf" aria-label="卡带柜">
+    <section class="page shelf" data-ta="shelfAria">
       <div class="cabinet">
-        <div class="plate">CASSETTE · 卡带柜</div>
+        <div class="plate" id="plate">CASSETTE · 卡带柜</div>
         <div class="rows" id="rows"></div>
       </div>
     </section>
@@ -284,45 +284,45 @@ body{background:var(--night);color:#eee;font-family:var(--f-ui);overflow:hidden;
 
 <!-- 新卡带 -->
 <div class="sheet" id="sheetNew" aria-hidden="true">
-  <div class="card" role="dialog" aria-label="录一盘新卡带">
-    <div class="card-head"><h3 id="newTitle">空白卡带</h3><button class="x" id="newCancel">放弃这盒</button></div>
-    <div class="preview" id="preview" title="点一下换个样子"></div>
+  <div class="card" role="dialog" data-ta="newAria">
+    <div class="card-head"><h3 id="newTitle">空白卡带</h3><button class="x" id="newCancel" data-t="discard">放弃这盒</button></div>
+    <div class="preview" id="preview" data-tt="restyle"></div>
     <div class="sides">
-      <div class="side" data-side="A"><h4>A 面 <small id="usedA">00:00 / 45:00</small></h4><div class="meter"><i id="barA"></i></div><ul class="songs" id="songsA"></ul></div>
-      <div class="side" data-side="B"><h4>B 面 <small id="usedB">00:00 / 45:00</small></h4><div class="meter"><i id="barB"></i></div><ul class="songs" id="songsB"></ul></div>
+      <div class="side" data-side="A"><h4><span data-t="side" data-s="A">A 面</span> <small id="usedA">00:00 / 45:00</small></h4><div class="meter"><i id="barA"></i></div><ul class="songs" id="songsA"></ul></div>
+      <div class="side" data-side="B"><h4><span data-t="side" data-s="B">B 面</span> <small id="usedB">00:00 / 45:00</small></h4><div class="meter"><i id="barB"></i></div><ul class="songs" id="songsB"></ul></div>
     </div>
     <p class="warn" id="warn"></p>
     <div class="btnrow">
-      <label class="btn" id="addA"><span>添加歌曲 A 面</span><input type="file" id="fileA" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple></label>
-      <label class="btn" id="addB"><span>添加歌曲 B 面</span><input type="file" id="fileB" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple></label>
+      <label class="btn" id="addA"><span data-t="add" data-s="A">添加歌曲 A 面</span><input type="file" id="fileA" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple></label>
+      <label class="btn" id="addB"><span data-t="add" data-s="B">添加歌曲 B 面</span><input type="file" id="fileB" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple></label>
     </div>
-    <button class="btn ghost" id="nextBox">下一盒</button>
-    <button class="btn red" id="doneBox">歌曲添加完成</button>
+    <button class="btn ghost" id="nextBox" data-t="nextBox">下一盒</button>
+    <button class="btn red" id="doneBox" data-t="done">歌曲添加完成</button>
   </div>
 </div>
 
 <!-- 标签 -->
 <div class="sheet" id="sheetLabel" aria-hidden="true">
-  <div class="card" role="dialog" aria-label="卡带标签">
-    <div class="card-head"><h3>贴标签</h3><button class="x" id="labelBack">返回</button></div>
+  <div class="card" role="dialog" data-ta="labelTitle">
+    <div class="card-head"><h3 data-t="labelTitle">贴标签</h3><button class="x" id="labelBack" data-t="back">返回</button></div>
     <div class="btnrow" id="labelChoice">
-      <button class="btn ghost" id="manualBtn">手动输入</button>
-      <button class="btn" id="autoBtn">自动生成</button>
+      <button class="btn ghost" id="manualBtn" data-t="manual">手动输入</button>
+      <button class="btn" id="autoBtn" data-t="auto">自动生成</button>
     </div>
     <div id="manualForm" hidden style="display:flex;flex-direction:column;gap:12px">
-      <div class="field"><label for="tapeName">卡带名字</label><input id="tapeName" maxlength="24" placeholder="例如：开车听的歌"></div>
-      <div class="field"><label for="tapeNote">备注（选填）</label><textarea id="tapeNote" maxlength="80" placeholder="写给自己的一句话"></textarea></div>
-      <button class="btn red" id="manualSave">贴好，放进柜子</button>
+      <div class="field"><label for="tapeName" data-t="nameL">卡带名字</label><input id="tapeName" maxlength="24" data-tp="namePh"></div>
+      <div class="field"><label for="tapeNote" data-t="noteL">备注（选填）</label><textarea id="tapeNote" maxlength="80" data-tp="notePh"></textarea></div>
+      <button class="btn red" id="manualSave" data-t="saveLabel">贴好，放进柜子</button>
     </div>
   </div>
 </div>
 
 <!-- 柜中卡带 -->
 <div class="sheet" id="sheetCase" aria-hidden="true">
-  <div class="card" role="dialog" aria-label="这盒卡带">
-    <div class="card-head"><h3>这盒卡带</h3><button class="x" id="caseClose">关闭</button></div>
+  <div class="card" role="dialog" data-ta="caseTitle">
+    <div class="card-head"><h3 data-t="caseTitle">这盒卡带</h3><button class="x" id="caseClose" data-t="close">关闭</button></div>
     <div class="case-front" id="caseFront"></div>
-    <div class="btnrow"><button class="btn" id="playA">放 A 面</button><button class="btn" id="playB">放 B 面</button></div>
+    <div class="btnrow"><button class="btn" id="playA" data-t="play" data-s="A">放 A 面</button><button class="btn" id="playB" data-t="play" data-s="B">放 B 面</button></div>
     <button class="btn ghost" id="delTape">从柜子里拿走</button>
   </div>
 </div>
@@ -337,6 +337,81 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const SIDE_MAX=45*60, GAP=2;
 const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 let toastT;function toast(m,ms=1800){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
+/* ---------------- 界面多语言 ---------------- */
+const UI={
+zh:{app:'卡带随身听',manualAria:'使用说明',deckAria:'卡带机',volume:'音量',bay:'卡带仓',cassette:'卡带',vu:'电平表',reset:'计数器归零',counter:'磁带计数器',
+ kRec:'REC 磁带底噪开关',kPlay:'PLAY 播放',kRew:'REW 上一首，按住倒带',kFf:'FF 下一首，按住快进',kRand:'RANDOM 随机或顺序播放',kStop:'STOP 停止，停着再按开仓',
+ shelfAria:'卡带柜',plate:'卡带柜',newAria:'录一盘新卡带',blank:'空白卡带',discard:'放弃这盒',restyle:'点一下换个样子',side:'{s} 面',
+ add:'添加歌曲 {s} 面',nextBox:'下一盒',done:'歌曲添加完成',labelTitle:'贴标签',back:'返回',manual:'手动输入',auto:'自动生成',
+ nameL:'卡带名字',namePh:'例如：开车听的歌',noteL:'备注（选填）',notePh:'写给自己的一句话',saveLabel:'贴好，放进柜子',
+ caseTitle:'这盒卡带',close:'关闭',play:'放 {s} 面',del:'从柜子里拿走',delConfirm:'再点一次，确定拿走（歌曲会一起删掉）',removed:'已拿走',
+ noSongs:'还没有歌',delSong:'删掉这首',reading:'读取中 {i}/{n}…',cantRead:'读不出这首：{name}',full:'该面卡带已满，请添加到下一面或下一盒',fullAdded:'（已放进 {n} 首）',
+ noneAdded:'还没添加歌曲',needName:'写个名字吧',inShelf:'「{name}」放进柜子了',tapeN:'卡带 {n}',noStore:'这个浏览器存不下歌曲文件，关掉页面后卡带会消失',
+ skipBad:'这首歌读不出来，跳过：{name}',noTape:'仓里没有卡带，往左滑去卡带柜挑一盘',sideBlank:'{s} 面是空白的',sideEnd:'{s} 面放完了，轻点卡带翻面',
+ shuffle:'随机播放',order:'顺序播放',emptyLabel:'（空白）',playTape:'播放 {name}',emptySlot:'空格子，做一盘新卡带',langL:'语言'},
+en:{app:'Cassette Walkman',manualAria:"Owner's manual",deckAria:'Tape deck',volume:'Volume',bay:'Cassette bay',cassette:'Cassette',vu:'Level meter',reset:'Reset counter',counter:'Tape counter',
+ kRec:'REC tape hiss on/off',kPlay:'PLAY',kRew:'REW previous song, hold to rewind',kFf:'FF next song, hold to fast-forward',kRand:'RANDOM shuffle or in order',kStop:'STOP, press again to open the door',
+ shelfAria:'Cassette cabinet',plate:'CABINET',newAria:'Record a new tape',blank:'Blank tape',discard:'Discard',restyle:'Tap for a different look',side:'Side {s}',
+ add:'Add songs to Side {s}',nextBox:'Next tape',done:'Done adding songs',labelTitle:'Label it',back:'Back',manual:'Type it in',auto:'Auto-name',
+ nameL:'Tape name',namePh:'e.g. Road trip songs',noteL:'Note (optional)',notePh:'A line to yourself',saveLabel:'Label it and shelve it',
+ caseTitle:'This tape',close:'Close',play:'Play Side {s}',del:'Take it out of the cabinet',delConfirm:'Tap again to remove it (its songs are deleted too)',removed:'Removed',
+ noSongs:'No songs yet',delSong:'Remove this song',reading:'Reading {i}/{n}…',cantRead:"Can't read this one: {name}",full:'This side of the tape is full. Add to the other side or the next tape.',fullAdded:' ({n} added)',
+ noneAdded:'No songs added yet',needName:'Give it a name',inShelf:'“{name}” is in the cabinet',tapeN:'Tape {n}',noStore:"This browser can't store song files. Tapes will vanish when you close the page.",
+ skipBad:"Can't read this song, skipping: {name}",noTape:'The deck is empty. Swipe left to pick a tape from the cabinet.',sideBlank:'Side {s} is blank',sideEnd:'Side {s} is over. Tap the cassette to flip it.',
+ shuffle:'Shuffle',order:'In order',emptyLabel:'(blank)',playTape:'Play {name}',emptySlot:'Empty slot, make a new tape',langL:'Language'},
+ja:{app:'カセットプレーヤー',manualAria:'取扱説明書',deckAria:'カセットデッキ',volume:'音量',bay:'カセット挿入口',cassette:'カセット',vu:'レベルメーター',reset:'カウンターをリセット',counter:'テープカウンター',
+ kRec:'REC テープヒスのオン/オフ',kPlay:'PLAY 再生',kRew:'REW 前の曲、長押しで巻き戻し',kFf:'FF 次の曲、長押しで早送り',kRand:'RANDOM ランダム/順番',kStop:'STOP 停止、停止中に押すと扉が開く',
+ shelfAria:'カセット棚',plate:'カセット棚',newAria:'新しいテープを作る',blank:'空のテープ',discard:'やめる',restyle:'タップでデザインを変更',side:'{s}面',
+ add:'{s}面に曲を追加',nextBox:'次のテープ',done:'曲の追加完了',labelTitle:'ラベルを貼る',back:'戻る',manual:'手入力',auto:'自動作成',
+ nameL:'テープの名前',namePh:'例：ドライブで聴く曲',noteL:'メモ（任意）',notePh:'自分へのひとこと',saveLabel:'貼って棚に入れる',
+ caseTitle:'このテープ',close:'閉じる',play:'{s}面を再生',del:'棚から取り出す',delConfirm:'もう一度タップで取り出し（曲も削除されます）',removed:'取り出しました',
+ noSongs:'まだ曲がありません',delSong:'この曲を削除',reading:'読み込み中 {i}/{n}…',cantRead:'読み込めません：{name}',full:'この面はいっぱいです。もう片面か次のテープに追加してください',fullAdded:'（{n}曲追加済み）',
+ noneAdded:'まだ曲が追加されていません',needName:'名前を入れてください',inShelf:'「{name}」を棚に入れました',tapeN:'テープ{n}',noStore:'このブラウザは曲を保存できません。ページを閉じるとテープは消えます',
+ skipBad:'読み込めないのでスキップ：{name}',noTape:'カセットが入っていません。左にスワイプして棚から選んでください',sideBlank:'{s}面は空です',sideEnd:'{s}面が終わりました。カセットをタップして裏返してください',
+ shuffle:'ランダム再生',order:'順番に再生',emptyLabel:'（空白）',playTape:'{name}を再生',emptySlot:'空き。新しいテープを作る',langL:'言語'},
+ko:{app:'카세트 플레이어',manualAria:'사용 설명서',deckAria:'카세트 데크',volume:'볼륨',bay:'카세트 칸',cassette:'카세트',vu:'레벨 미터',reset:'카운터 초기화',counter:'테이프 카운터',
+ kRec:'REC 테이프 히스 켜기/끄기',kPlay:'PLAY 재생',kRew:'REW 이전 곡, 길게 눌러 되감기',kFf:'FF 다음 곡, 길게 눌러 빨리 감기',kRand:'RANDOM 무작위/순서대로',kStop:'STOP 정지, 정지 중 다시 누르면 문 열림',
+ shelfAria:'카세트 장식장',plate:'카세트장',newAria:'새 테이프 만들기',blank:'빈 테이프',discard:'그만두기',restyle:'눌러서 디자인 바꾸기',side:'{s}면',
+ add:'{s}면에 노래 추가',nextBox:'다음 테이프',done:'노래 추가 완료',labelTitle:'라벨 붙이기',back:'뒤로',manual:'직접 입력',auto:'자동 생성',
+ nameL:'테이프 이름',namePh:'예: 드라이브할 때 듣는 노래',noteL:'메모 (선택)',notePh:'나에게 한마디',saveLabel:'붙이고 장식장에 넣기',
+ caseTitle:'이 테이프',close:'닫기',play:'{s}면 재생',del:'장식장에서 꺼내기',delConfirm:'한 번 더 누르면 꺼냅니다 (노래도 함께 삭제)',removed:'꺼냈습니다',
+ noSongs:'아직 노래가 없어요',delSong:'이 곡 삭제',reading:'읽는 중 {i}/{n}…',cantRead:'읽을 수 없어요: {name}',full:'이 면은 가득 찼습니다. 다른 면이나 다음 테이프에 추가하세요',fullAdded:' ({n}곡 추가됨)',
+ noneAdded:'아직 노래를 추가하지 않았어요',needName:'이름을 적어 주세요',inShelf:'“{name}”을(를) 장식장에 넣었어요',tapeN:'테이프 {n}',noStore:'이 브라우저는 노래 파일을 저장할 수 없어요. 페이지를 닫으면 테이프가 사라집니다',
+ skipBad:'읽을 수 없어 건너뜁니다: {name}',noTape:'카세트가 없어요. 왼쪽으로 밀어 장식장에서 고르세요',sideBlank:'{s}면은 비어 있어요',sideEnd:'{s}면이 끝났어요. 카세트를 눌러 뒤집으세요',
+ shuffle:'무작위 재생',order:'순서대로 재생',emptyLabel:'(빈칸)',playTape:'{name} 재생',emptySlot:'빈 칸, 새 테이프 만들기',langL:'언어'},
+es:{app:'Casete de bolsillo',manualAria:'Manual de uso',deckAria:'Reproductor de casete',volume:'Volumen',bay:'Compartimento del casete',cassette:'Casete',vu:'Vúmetro',reset:'Poner el contador a cero',counter:'Contador de cinta',
+ kRec:'REC siseo de cinta sí/no',kPlay:'PLAY reproducir',kRew:'REW canción anterior, mantener para rebobinar',kFf:'FF siguiente canción, mantener para avance rápido',kRand:'RANDOM aleatorio o en orden',kStop:'STOP, púlsalo otra vez para abrir la tapa',
+ shelfAria:'Mueble de casetes',plate:'MUEBLE',newAria:'Grabar una cinta nueva',blank:'Cinta virgen',discard:'Descartar',restyle:'Toca para cambiar el diseño',side:'Cara {s}',
+ add:'Añadir canciones a la cara {s}',nextBox:'Siguiente cinta',done:'Canciones listas',labelTitle:'Etiquetar',back:'Volver',manual:'Escribir',auto:'Automático',
+ nameL:'Nombre de la cinta',namePh:'p. ej. Música para el coche',noteL:'Nota (opcional)',notePh:'Una frase para ti',saveLabel:'Etiquetar y guardar',
+ caseTitle:'Esta cinta',close:'Cerrar',play:'Poner la cara {s}',del:'Sacarla del mueble',delConfirm:'Toca otra vez para sacarla (también se borran sus canciones)',removed:'Retirada',
+ noSongs:'Aún no hay canciones',delSong:'Quitar esta canción',reading:'Leyendo {i}/{n}…',cantRead:'No se puede leer: {name}',full:'Esta cara de la cinta está llena. Añade a la otra cara o a la siguiente cinta.',fullAdded:' ({n} añadidas)',
+ noneAdded:'Aún no has añadido canciones',needName:'Ponle un nombre',inShelf:'«{name}» ya está en el mueble',tapeN:'Cinta {n}',noStore:'Este navegador no puede guardar canciones. Las cintas desaparecerán al cerrar la página.',
+ skipBad:'No se puede leer, se salta: {name}',noTape:'No hay casete. Desliza a la izquierda para elegir uno del mueble.',sideBlank:'La cara {s} está vacía',sideEnd:'Se acabó la cara {s}. Toca el casete para darle la vuelta.',
+ shuffle:'Aleatorio',order:'En orden',emptyLabel:'(vacía)',playTape:'Poner {name}',emptySlot:'Hueco vacío, grabar una cinta nueva',langL:'Idioma'},
+de:{app:'Kassettenspieler',manualAria:'Bedienungsanleitung',deckAria:'Kassettendeck',volume:'Lautstärke',bay:'Kassettenfach',cassette:'Kassette',vu:'Pegelanzeige',reset:'Zählwerk zurücksetzen',counter:'Bandzählwerk',
+ kRec:'REC Bandrauschen an/aus',kPlay:'PLAY Wiedergabe',kRew:'REW vorheriger Song, halten zum Zurückspulen',kFf:'FF nächster Song, halten zum Vorspulen',kRand:'RANDOM Zufall oder der Reihe nach',kStop:'STOP, nochmal drücken öffnet das Fach',
+ shelfAria:'Kassettenschrank',plate:'SCHRANK',newAria:'Neue Kassette aufnehmen',blank:'Leere Kassette',discard:'Verwerfen',restyle:'Tippen für ein anderes Design',side:'Seite {s}',
+ add:'Songs zu Seite {s} hinzufügen',nextBox:'Nächste Kassette',done:'Fertig',labelTitle:'Beschriften',back:'Zurück',manual:'Selbst eingeben',auto:'Automatisch',
+ nameL:'Name der Kassette',namePh:'z. B. Songs fürs Auto',noteL:'Notiz (optional)',notePh:'Ein Satz an dich selbst',saveLabel:'Beschriften und einstellen',
+ caseTitle:'Diese Kassette',close:'Schließen',play:'Seite {s} spielen',del:'Aus dem Schrank nehmen',delConfirm:'Nochmal tippen zum Entfernen (die Songs werden mitgelöscht)',removed:'Entfernt',
+ noSongs:'Noch keine Songs',delSong:'Diesen Song entfernen',reading:'Lese {i}/{n} …',cantRead:'Nicht lesbar: {name}',full:'Diese Seite der Kassette ist voll. Bitte auf die andere Seite oder die nächste Kassette.',fullAdded:' ({n} hinzugefügt)',
+ noneAdded:'Noch keine Songs hinzugefügt',needName:'Gib ihr einen Namen',inShelf:'„{name}“ steht im Schrank',tapeN:'Kassette {n}',noStore:'Dieser Browser kann keine Songs speichern. Die Kassetten verschwinden beim Schließen der Seite.',
+ skipBad:'Nicht lesbar, wird übersprungen: {name}',noTape:'Das Fach ist leer. Nach links wischen und eine Kassette aus dem Schrank wählen.',sideBlank:'Seite {s} ist leer',sideEnd:'Seite {s} ist zu Ende. Tippe auf die Kassette zum Umdrehen.',
+ shuffle:'Zufallswiedergabe',order:'Der Reihe nach',emptyLabel:'(leer)',playTape:'{name} spielen',emptySlot:'Leeres Fach, neue Kassette aufnehmen',langL:'Sprache'},
+};
+let LANG='zh';
+function t(k,p){let s=(UI[LANG]&&UI[LANG][k])||UI.zh[k]||k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s}
+function tapeName(tp){return tp&&tp.autoNo?t('tapeN',{n:tp.autoNo}):(tp?tp.name:'')}
+function applyStatic(){
+  document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;document.title=t('app');
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t,el.dataset.s?{s:el.dataset.s}:null));
+  document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
+  document.querySelectorAll('[data-tp]').forEach(el=>el.setAttribute('placeholder',t(el.dataset.tp)));
+  document.querySelectorAll('[data-tt]').forEach(el=>el.setAttribute('title',t(el.dataset.tt)));
+  $('#plate').textContent='CASSETTE · '+t('plate');
+}
+LANG=(()=>{const v=store.get('lang',null);if(v&&UI[v])return v;const n=(navigator.language||'zh').toLowerCase().slice(0,2);return UI[n]?n:'zh'})();
 
 /* ---------------- 卡带款式 ---------------- */
 const STYLES=[
@@ -441,7 +516,7 @@ const DB=(()=>{let p;
   const tx=async(mode,fn)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('tapes',mode);const r=fn(t.objectStore('tapes'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
   return{all:()=>tx('readonly',s=>s.getAll()),put:v=>tx('readwrite',s=>s.put(v)),del:id=>tx('readwrite',s=>s.delete(id))};
 })();
-async function saveTape(t){try{await DB.put(t)}catch(e){if(dbOK){dbOK=false;toast('这个浏览器存不下歌曲文件，关掉页面后卡带会消失',3200)}}}
+async function saveTape(t){try{await DB.put(t)}catch(e){if(dbOK){dbOK=false;toast(UI[LANG].noStore,3200)}}}
 
 /* ---------------- 音频 ---------------- */
 const AC=window.AudioContext||window.webkitAudioContext;
@@ -530,7 +605,7 @@ async function ensureBuffer(){
   labelText();
   const b=await getBuffer(i);
   if(order[oi]!==i)return false;
-  if(!b){toast('这首歌读不出来，跳过：'+list[i].name);return false}
+  if(!b){toast(t('skipBad',{name:list[i].name}));return false}
   buffer=b;bufFor=i;return true;
 }
 
@@ -546,9 +621,9 @@ function rememberSide(){if(tape)sideMem[side]={order:[...order],oi,off:pos(),don
 
 async function play(){
   if(busy)return;
-  if(!tape){momentary(keys.play);toast('仓里没有卡带，往左滑去卡带柜挑一盘');return}
+  if(!tape){momentary(keys.play);toast(t('noTape'));return}
   if(doorOpen){await closeDoor()}
-  if(!list.length){momentary(keys.play);toast(`${side} 面是空白的`);return}
+  if(!list.length){momentary(keys.play);toast(t('sideBlank',{s:side}));return}
   if(sideDone||oi>=order.length){oi=0;offset=0;sideDone=false;buffer=null}
   mode='play';phase='track';hiss(true);updateKeys();
   if(!await ensureBuffer()){if(mode==='play'){mode='stop';hiss(false);updateKeys()}return}
@@ -566,7 +641,7 @@ function trackEnded(){
 async function sideEnd(){
   mode='stop';phase='track';sideDone=true;oi=order.length-1;hiss(false);updateKeys();
   await sleep(500);clunk(true);await openDoor();
-  toast(`${side} 面放完了，轻点卡带翻面`,2600);
+  toast(t('sideEnd',{s:side}),2600);
 }
 function skip(dir){
   if(!tape||!list.length||busy)return;
@@ -599,13 +674,13 @@ const anim=(el,kf,ms,ease='cubic-bezier(.4,0,.2,1)')=>el.animate(kf,{duration:ms
 function renderCassette(){
   if(!tape){cass.innerHTML='';$('#sideTag').textContent='C-45 · STEREO';return}
   cass.innerHTML=cassetteSVG(STYLES[tape.styleIdx],pen,side,true);
-  $('#sideTag').textContent=`${tape.name} · SIDE ${side}`;
+  $('#sideTag').textContent=`${tapeName(tape)} · SIDE ${side}`;
   labelText();
 }
 function labelText(){
   const t=document.getElementById('ttl');if(!t)return;
   const it=list[order[Math.min(oi,order.length-1)]];
-  t.textContent=it?it.name:'（空白）';fitTitle();
+  t.textContent=it?it.name:UI[LANG].emptyLabel;fitTitle();
 }
 function fitTitle(){
   const t=document.getElementById('ttl');if(!t||!t.textContent)return;
@@ -625,7 +700,7 @@ async function flip(){
   cass.getAnimations().forEach(a=>a.cancel());
   busy=false;
   await closeDoor();
-  if(list.length)play();else toast(`${side} 面是空白的`);
+  if(list.length)play();else toast(t('sideBlank',{s:side}));
 }
 async function loadTape(t,s='A'){
   if(busy)return;busy=true;
@@ -675,7 +750,7 @@ keys.stop.addEventListener('click',async()=>{clunk(true);momentary(keys.stop);
 keys.rec.addEventListener('click',()=>{clunk();opt.hiss=!opt.hiss;store.set('hiss',opt.hiss);momentary(keys.rec);hiss(false);if(opt.hiss&&mode==='play')hiss(true);updateKeys()});
 keys.rand.addEventListener('click',()=>{clunk();opt.shuffle=!opt.shuffle;store.set('shuffle',opt.shuffle);
   if(tape&&list.length){if(opt.shuffle)buildOrder(true);else{const cur=order[oi];order=[...Array(list.length).keys()];oi=Math.max(0,order.indexOf(cur))}}
-  updateKeys();toast(opt.shuffle?'随机播放':'顺序播放',1000)});
+  updateKeys();toast(t(opt.shuffle?'shuffle':'order'),1000)});
 ['rew','ff'].forEach(name=>{
   const k=keys[name],dir=name==='ff'?1:-1;let timer=null,held=false;
   const down=e=>{e.preventDefault();clunk();k._held=true;held=false;updateKeys();timer=setTimeout(()=>{held=true;seekStart(dir)},320)};
@@ -775,8 +850,8 @@ function renderShelf(){
     if(i%per===0){row=document.createElement('div');row.className='row';rowsEl.appendChild(row)}
     const t=tapes[i];const b=document.createElement('button');b.className='slot'+(t?'':' empty');
     if(t){
-      b.setAttribute('aria-label','播放 '+t.name);b.style.cssText=spineVars(t);
-      b.innerHTML=`<div class="spine"><span class="nm"></span><span class="ln">C90</span></div>`;b.querySelector('.nm').textContent=t.name;
+      b.setAttribute('aria-label',UI[LANG].playTape.replace('{name}',tapeName(t)));b.style.cssText=spineVars(t);
+      b.innerHTML=`<div class="spine"><span class="nm"></span><span class="ln">C90</span></div>`;b.querySelector('.nm').textContent=tapeName(t);
       if(tape&&tape.id===t.id)b.classList.add('playing');
       if(popId===t.id)b.classList.add('pop');
       let lp=null,longed=false;
@@ -784,7 +859,7 @@ function renderShelf(){
       ['pointerup','pointerleave','pointercancel','pointermove'].forEach(ev=>b.addEventListener(ev,e=>{if(ev==='pointermove'&&Math.abs(e.movementX)+Math.abs(e.movementY)<3)return;clearTimeout(lp)}));
       b.addEventListener('contextmenu',e=>{e.preventDefault()});
       b.addEventListener('click',()=>{if(longed)return;go(1);setTimeout(()=>loadTape(t,'A'),380)});
-    }else{b.setAttribute('aria-label','空格子，做一盘新卡带');b.addEventListener('click',()=>newDraft())}
+    }else{b.setAttribute('aria-label',UI[LANG].emptySlot);b.addEventListener('click',()=>newDraft())}
     row.appendChild(b);
   }
   popId=null;
@@ -795,20 +870,20 @@ let caseTape=null;
 function openCase(t){
   caseTape=t;const f=$('#caseFront');f.style.cssText=spineVars(t);
   const li=s=>(t.sides[s]||[]).map(x=>`<li></li>`).join('');
-  f.innerHTML=`<div class="jc"><h5></h5><div class="sd">A 面 · ${fmt(usedOf(t.sides.A))}</div><ol data-s="A">${li('A')}</ol><div class="sd">B 面 · ${fmt(usedOf(t.sides.B))}</div><ol data-s="B">${li('B')}</ol></div>`;
-  f.querySelector('h5').textContent=t.name+(t.note?` · ${t.note}`:'');
+  f.innerHTML=`<div class="jc"><h5></h5><div class="sd">${UI[LANG].side.replace('{s}','A')} · ${fmt(usedOf(t.sides.A))}</div><ol data-s="A">${li('A')}</ol><div class="sd">${UI[LANG].side.replace('{s}','B')} · ${fmt(usedOf(t.sides.B))}</div><ol data-s="B">${li('B')}</ol></div>`;
+  f.querySelector('h5').textContent=tapeName(t)+(t.note?` · ${t.note}`:'');
   ['A','B'].forEach(s=>f.querySelectorAll(`ol[data-s=${s}] li`).forEach((el,i)=>el.textContent=t.sides[s][i].name));
-  $('#delTape').textContent='从柜子里拿走';$('#delTape').classList.remove('red');$('#delTape')._armed=false;
+  $('#delTape').textContent=t('del');$('#delTape').classList.remove('red');$('#delTape')._armed=false;
   showSheet('#sheetCase');
 }
 $('#caseClose').onclick=()=>hideSheet('#sheetCase');
 $('#playA').onclick=()=>{hideSheet('#sheetCase');go(1);setTimeout(()=>loadTape(caseTape,'A'),380)};
 $('#playB').onclick=()=>{hideSheet('#sheetCase');go(1);setTimeout(()=>loadTape(caseTape,'B'),380)};
 $('#delTape').onclick=async()=>{
-  const b=$('#delTape');if(!b._armed){b._armed=true;b.textContent='再点一次，确定拿走（歌曲会一起删掉）';b.classList.add('red');return}
+  const b=$('#delTape');if(!b._armed){b._armed=true;b.textContent=t('delConfirm');b.classList.add('red');return}
   tapes=tapes.filter(x=>x.id!==caseTape.id);try{await DB.del(caseTape.id)}catch(e){}
   if(tape&&tape.id===caseTape.id){stop();tape=null;await openDoor();renderCassette();await closeDoor()}
-  hideSheet('#sheetCase');renderShelf();toast('已拿走');
+  hideSheet('#sheetCase');renderShelf();toast(t('removed'));
 };
 
 function showSheet(id){const s=$(id);s.classList.add('show');s.setAttribute('aria-hidden','false')}
@@ -825,14 +900,14 @@ function newDraft(){
 function renderDraft(){
   $('#preview').innerHTML=`<svg viewBox="0 0 440 280">${cassetteSVG(STYLES[draft.styleIdx],draft.pen,'A',false)}</svg>`;
   const pt=$('#preview text');if(pt){pt.textContent=draft.sides.A[0]?.name||'';}
-  $('#newTitle').textContent=`空白卡带 · ${STYLES[draft.styleIdx].brand}`;
+  $('#newTitle').textContent=`${t('blank')} · ${STYLES[draft.styleIdx].brand}`;
   ['A','B'].forEach(s=>{
     const arr=draft.sides[s],u=usedOf(arr);
     $('#used'+s).textContent=`${fmt(u)} / 45:00`;
     const bar=$('#bar'+s);bar.style.width=Math.min(100,u/SIDE_MAX*100)+'%';bar.classList.toggle('full',u>SIDE_MAX-60);
     const ul=$('#songs'+s);ul.innerHTML='';
-    if(!arr.length){ul.innerHTML='<li class="none">还没有歌</li>'}
-    arr.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML=`<span class="n"></span><span class="d">${fmt(x.dur)}</span><button aria-label="删掉这首">×</button>`;
+    if(!arr.length){ul.innerHTML=`<li class="none">${t('noSongs')}</li>`}
+    arr.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML=`<span class="n"></span><span class="d">${fmt(x.dur)}</span><button aria-label="${t('delSong')}">×</button>`;
       li.querySelector('.n').textContent=x.name;li.querySelector('button').onclick=()=>{arr.splice(i,1);renderDraft()};ul.appendChild(li)});
   });
 }
@@ -842,20 +917,20 @@ async function addFiles(s,files,btn){
   const label=btn.querySelector('span'),orig=label.textContent;btn.style.pointerEvents='none';
   let added=0,full=false;
   for(let i=0;i<files.length;i++){
-    label.textContent=`读取中 ${i+1}/${files.length}…`;
+    label.textContent=t('reading',{i:i+1,n:files.length});
     const f=files[i];let d=0;
-    try{const b=await decodeBlob(f);d=b.duration}catch(e){toast('读不出这首：'+f.name);continue}
+    try{const b=await decodeBlob(f);d=b.duration}catch(e){toast(t('cantRead',{name:f.name}));continue}
     const arr=draft.sides[s];const need=usedOf(arr)+(arr.length?GAP:0)+d;
     if(need>SIDE_MAX){full=true;break}
     arr.push({name:f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim(),dur:d,blob:f});added++;renderDraft();
   }
   label.textContent=orig;btn.style.pointerEvents='';
-  if(full)warn(`该面卡带已满，请添加到下一面或下一盒${added?`（已放进 ${added} 首）`:''}`);
+  if(full)warn(t('full')+(added?t('fullAdded',{n:added}):''));
 }
 ['A','B'].forEach(s=>$('#file'+s).addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addFiles(s,fs,$('#add'+s))}));
 $('#newCancel').onclick=()=>{draft=null;hideSheet('#sheetNew')};
 const hasSongs=()=>draft&&(draft.sides.A.length||draft.sides.B.length);
-$('#doneBox').onclick=()=>{if(!hasSongs()){warn('还没添加歌曲');return}afterLabelNext=false;openLabel()};
+$('#doneBox').onclick=()=>{if(!hasSongs()){warn(t('noneAdded'));return}afterLabelNext=false;openLabel()};
 $('#nextBox').onclick=()=>{
   if(!hasSongs()){$('#preview').click();return}// 空白时：换一盒空白带
   afterLabelNext=true;openLabel();
@@ -863,20 +938,20 @@ $('#nextBox').onclick=()=>{
 function openLabel(){$('#labelChoice').hidden=false;$('#manualForm').hidden=true;$('#manualForm').style.display='none';$('#tapeName').value='';$('#tapeNote').value='';hideSheet('#sheetNew');showSheet('#sheetLabel')}
 $('#labelBack').onclick=()=>{hideSheet('#sheetLabel');showSheet('#sheetNew')};
 $('#manualBtn').onclick=()=>{$('#labelChoice').hidden=true;$('#manualForm').hidden=false;$('#manualForm').style.display='flex';setTimeout(()=>$('#tapeName').focus(),250)};
-$('#manualSave').onclick=()=>{const n=$('#tapeName').value.trim();if(!n){$('#tapeName').focus();toast('写个名字吧');return}finish(n,$('#tapeNote').value.trim())};
+$('#manualSave').onclick=()=>{const n=$('#tapeName').value.trim();if(!n){$('#tapeName').focus();toast(t('needName'));return}finish(n,$('#tapeNote').value.trim())};
 $('#autoBtn').onclick=()=>{
-  let mx=0;tapes.forEach(t=>{const m=/^卡带\s?(\d+)$/.exec(t.name);if(m)mx=Math.max(mx,+m[1])});
-  finish('卡带 '+(mx+1),'');
+  let mx=0;tapes.forEach(x=>{if(x.autoNo)mx=Math.max(mx,x.autoNo)});
+  finish('卡带 '+(mx+1),'',mx+1);
 };
-async function finish(name,note){
-  const t={...draft,name,note,created:Date.now()};
+async function finish(name,note,autoNo){
+  const t={...draft,name,note,created:Date.now()};if(autoNo)t.autoNo=autoNo;
   tapes.push(t);popId=t.id;draft=null;hideSheet('#sheetLabel');renderShelf();
   saveTape(t);
-  toast(`「${name}」放进柜子了`);
+  toast(UI[LANG].inShelf.replace('{name}',tapeName(t)));
   if(afterLabelNext)setTimeout(newDraft,500);
 }
 
-function mediaMeta(){try{if('mediaSession'in navigator&&tape){navigator.mediaSession.metadata=new MediaMetadata({title:list[order[oi]]?.name||'',album:tape.name,artist:'卡带随身听'});
+function mediaMeta(){try{if('mediaSession'in navigator&&tape){navigator.mediaSession.metadata=new MediaMetadata({title:list[order[oi]]?.name||'',album:tapeName(tape),artist:t('app')});
   navigator.mediaSession.setActionHandler('play',()=>play());navigator.mediaSession.setActionHandler('pause',()=>stop());
   navigator.mediaSession.setActionHandler('nexttrack',()=>skip(1));navigator.mediaSession.setActionHandler('previoustrack',()=>skip(-1))}}catch(e){}}
 
@@ -960,14 +1035,15 @@ function renderManual(lang){
   });
   h+=`<p class="foot">${esc(m.foot)}</p>`;
   el.innerHTML=h;el.setAttribute('lang',lang);
-  el.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{store.set('lang',b.dataset.l);renderManual(b.dataset.l)});
+  el.querySelectorAll('.lang').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 }
-renderManual(pickLang());
+function setLang(l){LANG=l;store.set('lang',l);applyStatic();renderManual(l);renderShelf();if(tape)renderCassette();if(draft)renderDraft();}
+applyStatic();renderManual(LANG);
 
 /* 启动 */
 $('#interior').innerHTML=interiorSVG();
 renderCassette();updateKeys();setCounter(0);
-DB.all().then(a=>{tapes=(a||[]).sort((x,y)=>x.created-y.created);renderShelf()}).catch(()=>{dbOK=false;renderShelf()});
+DB.all().then(a=>{tapes=(a||[]).sort((x,y)=>x.created-y.created);tapes.forEach(x=>{const m=/^卡带\s?(\d+)$/.exec(x.name||'');if(m&&!x.autoNo)x.autoNo=+m[1]});renderShelf()}).catch(()=>{dbOK=false;renderShelf()});
 renderShelf();
 requestAnimationFrame(frame);
 if(document.fonts)document.fonts.ready.then(fitTitle);
