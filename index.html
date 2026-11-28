@@ -1040,6 +1040,8 @@ function renderManual(lang){
 function setLang(l){LANG=l;store.set('lang',l);applyStatic();renderManual(l);renderShelf();if(tape)renderCassette();if(draft)renderDraft();}
 applyStatic();renderManual(LANG);
 
+/* 安卓：带 audio/* 时系统只弹出“录音机/相册”，去掉限制改为打开文件管理器 */
+if(/Android/i.test(navigator.userAgent))['#fileA','#fileB'].forEach(id=>$(id).removeAttribute('accept'));
 /* 启动 */
 $('#interior').innerHTML=interiorSVG();
 renderCassette();updateKeys();setCounter(0);
