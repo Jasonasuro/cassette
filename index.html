@@ -73,7 +73,7 @@ body{background:var(--night);color:#eee;font-family:var(--f-ui);overflow:hidden;
 .door.open{transform:rotateX(-58deg);filter:brightness(1.25)}
 .auto-rev{position:absolute;left:1.1em;bottom:.62em;color:#d9d4c7;font:600 .7em/1 var(--f-label);letter-spacing:.08em;display:flex;align-items:center;gap:.45em}
 .auto-rev svg{width:1.7em;height:1em}
-.side-tag{position:absolute;right:2em;bottom:.62em;color:#d9d4c7;font:600 .7em/1 var(--f-label);letter-spacing:.1em}
+.side-tag{position:absolute;right:2em;bottom:.62em;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d9d4c7;font:600 .7em/1 var(--f-label);letter-spacing:.1em}
 
 .panel{flex:none;margin-top:.8em;border-radius:.6em;padding:.75em .8em .8em;
   background:linear-gradient(180deg,#cfc4aa,var(--panel) 30%,var(--panel-lo));
@@ -135,6 +135,10 @@ body{background:var(--night);color:#eee;font-family:var(--f-ui);overflow:hidden;
 .keymap b{font:700 13px/1 var(--f-label);letter-spacing:.06em;background:#1d1d1d;color:#eee;padding:5px 7px;border-radius:3px;text-align:center;min-width:52px}
 .keymap b.r{background:#a8232a}
 .keymap span{font-size:14px;line-height:1.5}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.lang{border:1.5px solid #c2baa9;background:transparent;color:var(--text);border-radius:999px;padding:6px 11px;font:600 13px/1 var(--f-ui);cursor:pointer}
+.lang.on{background:var(--text);border-color:var(--text);color:var(--paper)}
+.lang:focus-visible{outline:2px solid #8a1c1c;outline-offset:2px}
 .booklet .foot{margin-top:18px;font-size:12px;color:var(--muted)}
 
 /* ================= 卡带柜 ================= */
@@ -222,46 +226,7 @@ body{background:var(--night);color:#eee;font-family:var(--f-ui);overflow:hidden;
 
     <!-- 左页：说明书 -->
     <section class="page manual" aria-label="使用说明">
-      <div class="booklet">
-        <header><div class="eyebrow">OWNER'S MANUAL · MODEL C-45</div><h1>使用说明书</h1></header>
-        <h2>三个页面</h2>
-        <ul>
-          <li>中间是卡带机。往右滑看这本说明书，往左滑打开卡带柜。</li>
-        </ul>
-        <h2>做一盘卡带</h2>
-        <ul>
-          <li>在卡带柜里点任意一个空格子，会拿出一盘空白卡带。点卡带图案可以换个样子。</li>
-          <li>点“添加歌曲 A 面 / B 面”，从手机里选歌。会显示歌名和时长。</li>
-          <li>每面最多 45 分钟，歌与歌之间留 2 秒空白，一起算进 45 分钟。装满会提示你放到另一面或下一盒。</li>
-          <li>点“歌曲添加完成”，再选“手动输入”写标签，或“自动生成”编号为卡带 1、卡带 2……卡带就会插进柜子里。</li>
-          <li>点“下一盒”：这盒先贴好标签放进柜子，接着拿一盘新的空白带。</li>
-        </ul>
-        <h2>播放</h2>
-        <ul>
-          <li>在柜子里点一盒卡带，会自动回到卡带机，装进去从 A 面开始放。</li>
-          <li>长按柜子里的卡带，可以看歌单、放 B 面或拿走这盒。</li>
-        </ul>
-        <h2>按键</h2>
-        <div class="keymap">
-          <b class="r">REC</b><span>磁带底噪开关。上方红灯亮是有底噪，灭了就是干净的声音。</span>
-          <b>PLAY</b><span>播放。</span>
-          <b>REW</b><span>轻按：回到本首开头，再按一次上一首。按住：倒带。</span>
-          <b>FF</b><span>轻按：下一首。按住：快进，能听到唧唧的快放声。</span>
-          <b>RANDOM</b><span>按下去是随机播放，弹起来是顺序播放。</span>
-          <b>STOP</b><span>停止。停着的时候再按一下，仓门打开。</span>
-        </div>
-        <h2>翻面</h2>
-        <ul>
-          <li>一面放完，仓门会自动弹开。轻点卡带，它会被拿出来翻个面放回去，关上仓门接着放另一面。</li>
-          <li>想中途翻面：按 STOP 停下，再按一次 STOP 开仓，然后点卡带。</li>
-        </ul>
-        <h2>其他</h2>
-        <ul>
-          <li>REC 上面的小窗是电平表，随歌曲音量跳动。</li>
-          <li>银色圆钮把计数器归零。右侧滚轮上下拨动调音量。</li>
-        </ul>
-        <p class="foot">歌曲只存在这台手机的浏览器里，不会上传。清除浏览器数据会让柜子里的卡带一起消失。</p>
-      </div>
+      <div class="booklet" id="booklet"></div>
     </section>
 
     <!-- 中页：卡带机 -->
@@ -634,7 +599,7 @@ const anim=(el,kf,ms,ease='cubic-bezier(.4,0,.2,1)')=>el.animate(kf,{duration:ms
 function renderCassette(){
   if(!tape){cass.innerHTML='';$('#sideTag').textContent='C-45 · STEREO';return}
   cass.innerHTML=cassetteSVG(STYLES[tape.styleIdx],pen,side,true);
-  $('#sideTag').textContent=`${tape.name} · ${side} 面`;
+  $('#sideTag').textContent=`${tape.name} · SIDE ${side}`;
   labelText();
 }
 function labelText(){
@@ -908,6 +873,82 @@ function fit(){const p=deck.parentElement,cs=getComputedStyle(p);
   let fs=Math.max(8,Math.min(W/25.6,H/30));deck.style.fontSize=fs+'px';
   for(let k=0;k<4&&deck.scrollHeight>deck.clientHeight+1;k++){fs=Math.max(8,fs*deck.clientHeight/deck.scrollHeight-.2);deck.style.fontSize=fs+'px'}}
 window.addEventListener('resize',fit);fit();
+
+/* ---------------- 说明书多语言 ---------------- */
+const MANUAL={
+zh:{name:'中文',title:'使用说明书',s:[
+ ['三个页面',['中间是卡带机。往右滑看这本说明书，往左滑打开卡带柜。']],
+ ['做一盘卡带',['在卡带柜里点任意一个空格子，会拿出一盘空白卡带。点卡带图案可以换个样子。','点“添加歌曲 A 面 / B 面”，从手机里选歌，会显示歌名和时长。','每面最多 45 分钟，歌与歌之间留 2 秒空白，一起算进 45 分钟。装满会提示你放到另一面或下一盒。','点“歌曲添加完成”，再选“手动输入”写标签，或“自动生成”编号为卡带 1、卡带 2……卡带就会插进柜子里。','点“下一盒”：这盒先贴好标签放进柜子，接着拿一盘新的空白带。']],
+ ['播放',['在柜子里点一盒卡带，会自动回到卡带机，装进去从 A 面开始放。','长按柜子里的卡带，可以看歌单、放 B 面或拿走这盒。']],
+ ['按键',null],
+ ['翻面',['一面放完，仓门会自动弹开。轻点卡带，它会被拿出来翻个面放回去，关上仓门接着放另一面。','想中途翻面：按 STOP 停下，再按一次 STOP 开仓，然后点卡带。']],
+ ['其他',['REC 上面的小窗是电平表，随歌曲音量跳动。','银色圆钮把计数器归零。右侧滚轮上下拨动调音量。']]],
+ keys:['磁带底噪开关。上方红灯亮是有底噪，灭了就是干净的声音。','播放。','轻按：回到本首开头，再按一次上一首。按住：倒带。','轻按：下一首。按住：快进，能听到唧唧的快放声。','按下去是随机播放，弹起来是顺序播放。','停止。停着的时候再按一下，仓门打开。'],
+ foot:'歌曲只存在这台手机的浏览器里，不会上传。清除浏览器数据会让柜子里的卡带一起消失。'},
+en:{name:'English',title:"Owner's Manual",s:[
+ ['Three screens',['The tape deck sits in the middle. Swipe right for this manual, swipe left for the cassette cabinet.']],
+ ['Making a tape',['Tap any empty slot in the cabinet to take out a blank cassette. Tap the cassette picture to try a different look.','Tap “Add songs to Side A / Side B” and pick songs from your phone. Each song shows its title and length.','Each side holds up to 45 minutes, including a 2-second gap between songs. When a side is full you’ll be told to use the other side or the next tape.','Tap “Done adding songs”, then choose “Type it in” to write your own label, or “Auto-name” to number it Tape 1, Tape 2… The tape then slides into the cabinet.','“Next tape” labels this tape, puts it in the cabinet, and hands you a fresh blank one.']],
+ ['Playing',['Tap a tape in the cabinet. You’ll jump back to the deck, the tape goes in, and Side A starts playing.','Press and hold a tape in the cabinet to see its track list, play Side B, or take it out.']],
+ ['Keys',null],
+ ['Flipping the tape',['When a side ends, the cassette door pops open. Tap the cassette: it comes out, flips over, goes back in, and the other side starts.','To flip midway: press STOP, press STOP again to open the door, then tap the cassette.']],
+ ['Other',['The little window above REC is a level meter that dances with the music.','The silver button resets the counter. Roll the wheel on the right edge up or down for volume.']]],
+ keys:['Tape hiss on/off. Red light on means hiss; light off means clean sound.','Play.','Tap: back to the start of the song, tap again for the previous song. Hold: rewind.','Tap: next song. Hold: fast-forward, with that squeaky high-speed sound.','Pressed down plays in random order; popped up plays in order.','Stop. Press again while stopped to open the cassette door.'],
+ foot:'Your songs are stored only in this phone’s browser and are never uploaded. Clearing browser data will also empty the cabinet.'},
+ja:{name:'日本語',title:'取扱説明書',s:[
+ ['3つの画面',['真ん中がカセットデッキです。右にスワイプするとこの説明書、左にスワイプするとカセット棚が開きます。']],
+ ['テープを作る',['棚の空いている場所をタップすると、空のカセットが出てきます。カセットの絵をタップするとデザインが変わります。','「A面に曲を追加 / B面に曲を追加」をタップして、スマホから曲を選びます。曲名と長さが表示されます。','片面は最大45分です。曲と曲の間の2秒の無音も含みます。いっぱいになると、もう片面か次のテープに入れるよう案内が出ます。','「曲の追加完了」をタップし、「手入力」でラベルを書くか、「自動作成」でテープ1、テープ2…と番号を付けます。テープが棚に収まります。','「次のテープ」：このテープにラベルを貼って棚に入れ、続けて新しい空テープを出します。']],
+ ['再生',['棚のテープをタップすると、デッキ画面に戻ってテープが入り、A面から再生が始まります。','棚のテープを長押しすると、曲目を見たり、B面を再生したり、棚から取り出したりできます。']],
+ ['ボタン',null],
+ ['裏返す',['片面が終わるとカセットの扉が自動で開きます。カセットをタップすると、取り出して裏返し、元に戻して扉を閉め、もう片面を再生します。','途中で裏返すには：STOPで止めて、もう一度STOPを押して扉を開け、カセットをタップします。']],
+ ['その他',['RECの上の小窓はレベルメーターで、音量に合わせて動きます。','銀色のボタンでカウンターを000に戻します。右側のホイールを上下に回すと音量を調整できます。']]],
+ keys:['テープヒスのオン/オフ。上の赤ランプが点灯中はヒスあり、消灯でクリアな音。','再生。','短く押す：曲の頭に戻る。もう一度で前の曲。長押し：巻き戻し。','短く押す：次の曲。長押し：早送り。キュルキュルという早回しの音が聞こえます。','押し込むとランダム再生、戻すと順番に再生。','停止。停止中にもう一度押すと扉が開きます。'],
+ foot:'曲はこのスマホのブラウザ内にだけ保存され、アップロードはされません。ブラウザのデータを消去すると棚のテープも消えます。'},
+ko:{name:'한국어',title:'사용 설명서',s:[
+ ['세 개의 화면',['가운데가 카세트 데크입니다. 오른쪽으로 밀면 이 설명서, 왼쪽으로 밀면 카세트 장식장이 열립니다.']],
+ ['테이프 만들기',['장식장의 빈 칸을 누르면 빈 카세트가 나옵니다. 카세트 그림을 누르면 디자인이 바뀝니다.','“A면에 노래 추가 / B면에 노래 추가”를 누르고 휴대폰에서 노래를 고르세요. 제목과 길이가 표시됩니다.','한 면에 최대 45분까지 담을 수 있으며, 곡 사이 2초 공백도 포함됩니다. 가득 차면 다른 면이나 다음 테이프에 넣으라는 안내가 나옵니다.','“노래 추가 완료”를 누른 뒤 “직접 입력”으로 라벨을 쓰거나 “자동 생성”으로 테이프 1, 테이프 2… 번호를 붙이세요. 테이프가 장식장에 꽂힙니다.','“다음 테이프”: 이 테이프에 라벨을 붙여 장식장에 넣고, 바로 새 빈 테이프를 꺼냅니다.']],
+ ['재생',['장식장에서 테이프를 누르면 데크 화면으로 돌아가 테이프가 들어가고 A면부터 재생됩니다.','장식장의 테이프를 길게 누르면 곡 목록 보기, B면 재생, 꺼내기를 할 수 있습니다.']],
+ ['버튼',null],
+ ['뒤집기',['한 면이 끝나면 카세트 문이 자동으로 열립니다. 카세트를 누르면 꺼내서 뒤집어 다시 넣고, 문을 닫은 뒤 다른 면을 재생합니다.','중간에 뒤집으려면: STOP으로 멈추고, STOP을 한 번 더 눌러 문을 연 다음 카세트를 누르세요.']],
+ ['기타',['REC 위의 작은 창은 레벨 미터로, 음량에 맞춰 움직입니다.','은색 버튼은 카운터를 초기화합니다. 오른쪽 휠을 위아래로 굴려 볼륨을 조절하세요.']]],
+ keys:['테이프 히스 켜기/끄기. 위의 빨간 불이 켜지면 히스 있음, 꺼지면 깨끗한 소리.','재생.','짧게: 곡 처음으로, 한 번 더 누르면 이전 곡. 길게: 되감기.','짧게: 다음 곡. 길게: 빨리 감기, 끽끽거리는 고속 재생 소리가 납니다.','눌러 두면 무작위 재생, 올라오면 순서대로 재생.','정지. 정지 상태에서 한 번 더 누르면 카세트 문이 열립니다.'],
+ foot:'노래는 이 휴대폰의 브라우저에만 저장되며 업로드되지 않습니다. 브라우저 데이터를 지우면 장식장의 테이프도 함께 사라집니다.'},
+es:{name:'Español',title:'Manual de uso',s:[
+ ['Tres pantallas',['En el centro está el casete. Desliza a la derecha para ver este manual y a la izquierda para abrir el mueble de casetes.']],
+ ['Grabar una cinta',['Toca cualquier hueco vacío del mueble para sacar un casete virgen. Toca el dibujo del casete para cambiar su diseño.','Toca “Añadir canciones a la cara A / cara B” y elige canciones de tu móvil. Verás el título y la duración de cada una.','Cada cara admite hasta 45 minutos, incluida una pausa de 2 segundos entre canciones. Si una cara se llena, te avisará para usar la otra cara o la siguiente cinta.','Toca “Canciones listas” y elige “Escribir” para poner tu propia etiqueta o “Automático” para numerarla Cinta 1, Cinta 2… La cinta entra en el mueble.','“Siguiente cinta” etiqueta esta cinta, la guarda en el mueble y te da otra virgen.']],
+ ['Reproducir',['Toca una cinta del mueble: vuelves al casete, la cinta entra y empieza a sonar la cara A.','Mantén pulsada una cinta del mueble para ver sus canciones, poner la cara B o sacarla.']],
+ ['Teclas',null],
+ ['Dar la vuelta',['Al terminar una cara, la tapa se abre sola. Toca el casete: sale, se da la vuelta, vuelve a entrar y suena la otra cara.','Para darle la vuelta a mitad: pulsa STOP, pulsa STOP otra vez para abrir la tapa y toca el casete.']],
+ ['Otros',['La ventanita sobre REC es un vúmetro que baila con la música.','El botón plateado pone el contador a cero. Gira la rueda del borde derecho hacia arriba o abajo para el volumen.']]],
+ keys:['Siseo de cinta sí/no. Luz roja encendida: con siseo; apagada: sonido limpio.','Reproducir.','Toque: al inicio de la canción; otro toque: la anterior. Mantener: rebobinar.','Toque: siguiente canción. Mantener: avance rápido, con ese chillido de alta velocidad.','Hundida: orden aleatorio; levantada: en orden.','Parar. Púlsala otra vez estando parado para abrir la tapa.'],
+ foot:'Tus canciones solo se guardan en el navegador de este móvil y nunca se suben. Si borras los datos del navegador, el mueble también se vacía.'},
+de:{name:'Deutsch',title:'Bedienungsanleitung',s:[
+ ['Drei Ansichten',['In der Mitte steht das Kassettendeck. Nach rechts wischen für diese Anleitung, nach links für den Kassettenschrank.']],
+ ['Eine Kassette aufnehmen',['Tippe auf ein leeres Fach im Schrank, um eine leere Kassette herauszunehmen. Tippe auf das Kassettenbild für ein anderes Design.','Tippe auf „Songs zu Seite A / Seite B hinzufügen“ und wähle Songs von deinem Handy. Titel und Länge werden angezeigt.','Jede Seite fasst bis zu 45 Minuten, inklusive 2 Sekunden Pause zwischen den Songs. Ist eine Seite voll, wirst du gebeten, die andere Seite oder die nächste Kassette zu nehmen.','Tippe auf „Fertig“ und wähle „Selbst eingeben“ für ein eigenes Etikett oder „Automatisch“ für Kassette 1, Kassette 2 … Die Kassette wandert in den Schrank.','„Nächste Kassette“ beschriftet diese Kassette, stellt sie in den Schrank und gibt dir gleich eine neue leere.']],
+ ['Abspielen',['Tippe im Schrank auf eine Kassette: Du landest beim Deck, die Kassette wird eingelegt und Seite A beginnt.','Halte eine Kassette im Schrank gedrückt, um die Titelliste zu sehen, Seite B zu spielen oder sie herauszunehmen.']],
+ ['Tasten',null],
+ ['Kassette umdrehen',['Ist eine Seite zu Ende, springt das Kassettenfach auf. Tippe auf die Kassette: Sie wird herausgenommen, umgedreht, wieder eingelegt, und die andere Seite läuft.','Mittendrin umdrehen: STOP drücken, noch einmal STOP zum Öffnen, dann auf die Kassette tippen.']],
+ ['Sonstiges',['Das kleine Fenster über REC ist eine Pegelanzeige, die mit der Musik tanzt.','Der silberne Knopf setzt das Zählwerk zurück. Das Rad am rechten Rand nach oben oder unten drehen für die Lautstärke.']]],
+ keys:['Bandrauschen an/aus. Rote Lampe an: mit Rauschen; aus: sauberer Klang.','Wiedergabe.','Kurz: zum Songanfang, nochmal: vorheriger Song. Halten: zurückspulen.','Kurz: nächster Song. Halten: vorspulen, mit dem typischen Quietschen.','Gedrückt: Zufallswiedergabe; oben: der Reihe nach.','Stopp. Im Stillstand nochmal drücken öffnet das Kassettenfach.'],
+ foot:'Deine Songs werden nur im Browser dieses Handys gespeichert und nie hochgeladen. Wer die Browserdaten löscht, leert auch den Schrank.'},
+};
+const KEYNAMES=['REC','PLAY','REW','FF','RANDOM','STOP'];
+function pickLang(){const saved=store.get('lang',null);if(saved&&MANUAL[saved])return saved;
+  const n=(navigator.language||'zh').toLowerCase().slice(0,2);return MANUAL[n]?n:'zh'}
+function renderManual(lang){
+  const m=MANUAL[lang],el=$('#booklet');
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  let h=`<div class="langs" role="group" aria-label="Language">${Object.keys(MANUAL).map(k=>`<button class="lang${k===lang?' on':''}" data-l="${k}" aria-pressed="${k===lang}" lang="${k}">${MANUAL[k].name}</button>`).join('')}</div>
+  <header><div class="eyebrow">OWNER'S MANUAL · MODEL C-45</div><h1>${esc(m.title)}</h1></header>`;
+  m.s.forEach(([t,items])=>{
+    h+=`<h2>${esc(t)}</h2>`;
+    if(items)h+=`<ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;
+    else h+=`<div class="keymap">${KEYNAMES.map((k,i)=>`<b${i===0?' class="r"':''}>${k}</b><span>${esc(m.keys[i])}</span>`).join('')}</div>`;
+  });
+  h+=`<p class="foot">${esc(m.foot)}</p>`;
+  el.innerHTML=h;el.setAttribute('lang',lang);
+  el.querySelectorAll('.lang').forEach(b=>b.onclick=()=>{store.set('lang',b.dataset.l);renderManual(b.dataset.l)});
+}
+renderManual(pickLang());
 
 /* 启动 */
 $('#interior').innerHTML=interiorSVG();
